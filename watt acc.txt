@@ -1,0 +1,22 @@
+$body = @{
+    username = "anas123"
+    password = "Azertyuiop123."
+    email = "anasrabhi246@gmail.com"
+    org = "My Learning Project"
+} | ConvertTo-Json
+
+$response = Invoke-RestMethod -Uri "https://api.watttime.org/register" -Method Post -Body $body -ContentType "application/json"
+
+Write-Host $response
+
+
+$username = "anas123"
+$password = "Azertyuiop123."
+$base64Auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${username}:${password}"))
+
+$headers = @{
+    Authorization = "Basic $base64Auth"
+}
+
+$token = Invoke-RestMethod -Uri "https://api.watttime.org/login" -Method Get -Headers $headers
+Write-Host "Your token: $($token.token)"

@@ -1,0 +1,1 @@
+C:\Users\Lenovo\Desktop\net\carbon-aware-sdk-dev\src\CarbonAware.WebApi\src\bin\Debug\net8.0\location-sources\json\azure-regions.json
