@@ -59,9 +59,21 @@ builder.Services.AddCarbonExporter(builder.Configuration);
 builder.Services.AddSwaggerGen(c => {
         c.MapType<TimeSpan>(() => new OpenApiSchema { Type = "string", Format = "time-span" });
     });
-
+//i added 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        builder =>
+        {
+            builder.AllowAnyOrigin()
+                   .AllowAnyMethod()
+                   .AllowAnyHeader();
+        });
+});
+//****
 var app = builder.Build();
- 
+//i added 
+app.UseCors("AllowAll");
 if (!successfulServices)
 {
     var _logger = app.Services.GetService<ILogger<Program>>();
